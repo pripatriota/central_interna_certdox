@@ -1,0 +1,6 @@
+Vídeos instrutivos - Portal de Formalização Digital
+
+Coloque aqui cada vídeo em .mp4 e a imagem de capa com o mesmo nome em .jpg.
+Exemplo: criar-pedido.mp4 e criar-pedido.jpg
+Sem espaços, sem acentos, tudo em minúsculas. Vídeos de 1 a 2 minutos, de preferência com menos de 20 MB.
+Depois cadastre o vídeo em VIDEOS no index.html (veja COMO-ADICIONAR-CONTEUDO.md).

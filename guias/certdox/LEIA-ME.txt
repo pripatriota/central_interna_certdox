@@ -1,0 +1,7 @@
+Guias rápidos - CertDox
+
+Coloque aqui as páginas do guia como imagens .webp (ou .jpg/.png), uma por página.
+Nome: <nome-do-guia>-1.webp, <nome-do-guia>-2.webp, <nome-do-guia>-3.webp ...
+Exemplo: monitoramento-1.webp, monitoramento-2.webp
+Sem espaços, sem acentos, tudo em minúsculas.
+Depois cadastre o guia em GUIAS no index.html (veja COMO-ADICIONAR-CONTEUDO.md).
