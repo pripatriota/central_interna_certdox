@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central de Ajuda CertDox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedora e segura — como um colega experiente explicando, nunca um manual jurídico.
+   IDEA: uma pasta de documentos bem organizada, com selo de conferido: tudo no lugar, fácil de achar.
+   PICTURE: pilha de documentos ilustrada com um selo e um botão de play — guias e vídeos num só gesto.
+   COLOUR and TYPE: as cores da marca — azul-marinho CertDox #012061 dominante, azul-céu #00b1f1 de acento, branco; Open Sans, próxima do logotipo.
+   MOTIF: as faixas do logo (marinho em cima, céu embaixo) emolduram o topo, o hero e o rodapé.
+   LAYOUT: busca no topo como ação principal, faixas de cor inteira, cards em grade fluida, rodapé completo. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1428);--soft:light-dark(#eef7fd,#13203d);--card:light-dark(#ffffff,#162447);--ink:light-dark(#012061,#e8f1fb);--mute:light-dark(#55607a,#a5b0cb);--navy:#012061;--sky:#00b1f1;--blue:light-dark(#0061b0,#5cc8f5);--deep:light-dark(#012061,#0a1633);--line:light-dark(#d6e6f2,#26385f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}h2{font-size:clamp(26px,3.2vw,34px)}h3{font-size:18px}
+a{color:var(--blue)}button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:80px;scroll-behavior:smooth}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--blue);white-space:nowrap}
+.tag.c{background:var(--sky);color:#012061}
+.tag.ok{background:light-dark(#dcf5e5,#12402a);color:light-dark(#0a6b34,#8be0ae);font-weight:700}
+.tag.int2{background:light-dark(#eceff4,#1d2745);color:var(--mute)}
+.sample{font-size:13px;color:var(--mute);margin-top:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;border-top:6px solid var(--navy);box-shadow:inset 0 -3px 0 var(--sky);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:14px;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}.logo img{height:26px;width:auto;display:block}.logo .lg-off{height:40px;border-radius:4px;box-shadow:0 0 0 1px var(--line)}.lg-d{display:none!important}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none!important}:root:not([data-theme=light]) .lg-d{display:block!important}}:root[data-theme=dark] .lg-l{display:none!important}:root[data-theme=dark] .lg-d{display:block!important}
+.logo small{font-weight:600;color:var(--mute);font-size:14px;padding-left:14px;border-left:1px solid var(--line);white-space:nowrap}
+.int{font-size:13px;font-weight:700;color:#012061;background:var(--sky);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:10px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500;white-space:nowrap}
+.nav a:hover{background:var(--soft)}
+@media(max-width:760px){.logo small{display:none}.top .in{gap:8px}.nav a{padding:10px 10px;font-size:15px}}
+@media(max-width:520px){.top .in{flex-wrap:wrap}.nav{margin-left:0;width:100%}}
+</style>
+<header class="top">
+  <div class="in">
+    <a class="logo" href="#inicio" aria-label="Central de Ajuda CertDox, início">
+      <img class="lg-off" src="assets/img/logo-certdox-cabecalho.png" alt="CertDox" width="108" height="40">
+      <small>Central de Ajuda</small>
+    </a>
+    <nav class="nav scroll" aria-label="Seções"><a href="#guias" id="navg">Guias</a><a href="#videos" id="navv">Vídeos</a><a href="#arquivos" id="nava">Documentos</a></nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden;box-shadow:inset 0 -14px 0 var(--sky)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(26px,3.2vw,38px);line-height:1.1;color:#fff}
+.hero p.lead{font-size:16px;color:#cfe3f7;max-width:34em;margin:10px 0 16px}
+.search{display:flex;background:#fff;border-radius:16px;padding:6px;box-shadow:0 18px 40px -18px #000a;max-width:560px}
+.search input{flex:1;border:0;padding:12px 14px;font-size:16px;color:#012061;background:transparent;outline:none}
+.search button{border:0;background:var(--sky);color:#012061;font-weight:700!important;font-weight:600;padding:0 20px;border-radius:12px;min-height:44px;cursor:pointer}
+.aud-note{margin:12px 0 0;font-size:14px;color:#cfe3f7;display:flex;gap:8px;align-items:center}
+.aud-note::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.aud{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.aud button{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid #ffffff55;background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.aud button[aria-pressed=true]{background:var(--sky);color:#012061;border-color:var(--sky);border-color:#fff}
+.hero .fig{min-height:0}.hero svg.pic{width:100%;height:auto;max-height:210px;display:block;margin-inline:auto}
+.float{animation:fl 6s ease-in-out infinite;transform-origin:center}@keyframes fl{50%{transform:translateY(-8px)}}
+@media(max-width:820px){.hero .in{grid-template-columns:1fr}.hero .fig{order:-1;min-height:0;max-width:440px}}
+</style>
+<section class="band hero" id="inicio" style="padding-block:clamp(18px,2.4vw,30px)">
+  <div class="in">
+    <div>
+      <h1>Como podemos ajudar você?</h1>
+      <p class="lead">Vídeos, guias rápidos e documentos para você usar os sistemas da CertDox com tranquilidade.</p>
+      <form class="search" role="search" id="sform">
+        <label for="q" class="sr" style="position:absolute;left:-9999px">Buscar conteúdo</label>
+        <input id="q" type="search" placeholder="O que você quer aprender? Ex.: criar um pedido" autocomplete="off">
+        <button type="submit">Buscar</button>
+      </form>
+    </div>
+    <div class="fig">
+      <svg class="pic" viewBox="0 0 480 400" role="img" aria-label="Ilustração de documentos organizados, um selo de conferido e um vídeo">
+        <defs>
+          <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3f3fc"/></linearGradient>
+          <linearGradient id="sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00b1f1"/><stop offset="1" stop-color="#0061b0"/></linearGradient>
+          <g id="ln"><rect width="120" height="9" rx="4.5" fill="#cfe7f6"/></g>
+        </defs>
+        <ellipse cx="240" cy="372" rx="190" ry="18" fill="#000" opacity=".25"/>
+        <circle cx="370" cy="110" r="80" fill="#0b3a8a" opacity=".45"/>
+        <circle cx="70" cy="300" r="60" fill="#0b3a8a" opacity=".35"/>
+        <g transform="rotate(-8 170 220)"><rect x="70" y="80" width="200" height="270" rx="16" fill="#3f7cc0"/></g>
+        <g transform="rotate(-3 190 220)"><rect x="90" y="70" width="200" height="280" rx="16" fill="#9bd7f3"/></g>
+        <g class="float">
+          <rect x="112" y="56" width="210" height="296" rx="16" fill="url(#pg)"/>
+          <rect x="112" y="56" width="210" height="6" rx="3" fill="#fff"/>
+          <rect x="136" y="84" width="96" height="14" rx="7" fill="#012061"/>
+          <use href="#ln" x="136" y="118"/><use href="#ln" x="136" y="138" transform="scale(1)"/><rect x="136" y="158" width="150" height="9" rx="4.5" fill="#cfe7f6"/><use href="#ln" x="136" y="178"/>
+          <rect x="136" y="210" width="160" height="90" rx="12" fill="url(#sc)"/>
+          <circle cx="216" cy="255" r="24" fill="#fff" opacity=".95"/>
+          <path d="M208 243v24l20-12z" fill="#012061"/>
+          <rect x="136" y="318" width="80" height="9" rx="4.5" fill="#cfe7f6"/>
+        </g>
+        <g transform="translate(330 250)">
+          <circle r="56" fill="#00b1f1"/><circle r="44" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 6" opacity=".8"/>
+          <path d="m-20 0 13 13 27-28" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g transform="translate(332 120) rotate(8)"><rect width="92" height="56" rx="12" fill="#fff"/><text x="46" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0091c8" font-family="Open Sans,sans-serif">NOVO</text><rect x="18" y="34" width="56" height="7" rx="3.5" fill="#cfe7f6"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+.head p{margin:8px 0 0;color:var(--mute);max-width:40em}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.news{flex:0 0 min(360px,84%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.news .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.news p{margin:0;color:var(--mute)}
+.news a{margin-top:auto;font-weight:600;text-decoration:none}
+</style>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:500;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
+.guide:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px light-dark(#01206133,#000)}
+.guide .ic{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
+.guide p{margin:0;color:var(--mute);font-size:15px}
+.guide .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;font-size:14px;color:var(--mute)}
+.guide .ft a{font-weight:600;text-decoration:none;white-space:nowrap}
+.guide .ft button{border:0;background:none;color:var(--blue);font-weight:600;cursor:pointer;min-height:44px;padding:0;white-space:nowrap}
+.guide .soon{font-weight:600;color:var(--mute);white-space:nowrap}
+.gv{width:min(900px,96vw);max-height:92vh;flex-direction:column}
+.gv[open]{display:flex}
+.gv .hd{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
+.gv .hd p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.gv .hd button{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:600;cursor:pointer;flex:none}
+#pages{overflow-y:auto;padding:20px;background:light-dark(#e9eef5,#0a1226);display:flex;flex-direction:column;gap:16px;align-items:center}
+#pages img{width:100%;max-width:760px;height:auto;background:#fff;border-radius:6px;box-shadow:0 6px 20px -10px #0006}
+.empty{padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:18px;grid-column:1/-1}
+</style>
+<section class="band" id="guias">
+  <div class="in">
+    <div class="head"><div><h2>Guias rápidos</h2><p>Passo a passo direto ao ponto, com imagens das telas. Leitura de poucos minutos.</p></div></div>
+    <div class="filters" id="sys" role="group" aria-label="Filtrar por sistema"></div>
+    <div class="grid" id="glist"></div>
+  </div>
+  <dialog id="gdlg" class="gv" aria-labelledby="gt">
+    <div class="hd"><div><h3 id="gt"></h3><p id="gm"></p></div><button type="button" id="gclose">Fechar</button></div>
+    <div id="pages"></div>
+  </dialog>
+</section>
+
+<style>
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:inherit;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/9;position:relative;display:grid;place-items:center}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .pl{position:relative;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -8px #0008;transition:transform .2s}
+.vid:hover .pl{transform:scale(1.08)}
+.thumb .dur{z-index:1;position:absolute;right:10px;bottom:10px;background:#000a;color:#fff;font-size:13px;padding:2px 8px;border-radius:6px}
+.vid .bd{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px}
+.vid .bd p{margin:0;color:var(--mute);font-size:15px}
+dialog{border:0;border-radius:20px;padding:0;width:min(860px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#012061d9}
+.player{aspect-ratio:16/9;background:#012061;display:grid;place-items:center;color:#cfe3f7;text-align:center;padding:20px}
+.player:has(video){padding:0}.player video,.player iframe{width:100%;height:100%;border:0}
+.dlg{padding:18px 22px 22px;display:flex;justify-content:space-between;gap:16px;align-items:start}
+.dlg button{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:600;cursor:pointer}
+</style>
+<section class="band" id="videos" style="background:var(--soft)">
+  <div class="in">
+    <div class="head"><div><h2>Vídeos instrutivos</h2><p>Para quem prefere ver acontecendo. Vídeos curtos, de 1 a 2 minutos.</p></div></div>
+    <div class="vgrid" id="vlist"></div>
+  </div>
+  <dialog id="dlg" aria-labelledby="dt">
+    <div class="player" id="player"></div>
+    <div class="dlg"><div><h3 id="dt"></h3><p id="dd" style="margin:6px 0 0;color:var(--mute)"></p></div><button type="button" id="close">Fechar</button></div>
+  </dialog>
+</section>
+
+<style>
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.file{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.file .top2{display:flex;gap:12px;align-items:center}
+.file .ext{flex:none;width:48px;height:56px;border-radius:10px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--blue)}
+.file p{margin:0;color:var(--mute);font-size:15px}
+.file .tags{display:flex;gap:6px;flex-wrap:wrap}
+.file .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;font-size:14px;color:var(--mute)}
+.file .dl{min-height:44px;padding:0 18px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+</style>
+<section class="band" id="arquivos">
+  <div class="in">
+    <div class="head"><div><h2>Documentos e arquivos</h2><p>Documentos, planilhas e outros arquivos para baixar.</p></div></div>
+    <div class="filters" id="sys2" role="group" aria-label="Filtrar arquivos por sistema"></div>
+    <div class="files" id="alist"></div>
+  </div>
+</section>
+
+<style>
+.cli{background:var(--bg)}
+.cli .box{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;border:1.5px solid var(--sky);border-radius:22px;padding:clamp(20px,3vw,34px);background:var(--soft)}
+.cli ul{margin:12px 0 0;padding-left:20px;color:var(--mute)}
+.cli .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cli .act a,.cli .act button{min-height:44px;padding:0 20px;border-radius:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.cli .act a{background:var(--navy);color:#fff;border:0}
+.cli .act button{background:transparent;color:var(--ink);border:1.5px solid var(--navy)}
+.cli .rule{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.cli .rule li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.cli .rule b{display:block}
+@media(max-width:820px){.cli .box{grid-template-columns:1fr}}
+</style>
+
+<style>
+.help{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--blue);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 16px;color:var(--mute)}
+.contact{background:var(--deep);box-shadow:inset 0 -10px 0 var(--sky);color:#fff;border-radius:24px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px;align-self:start}
+.contact h2{color:#fff}.contact p{margin:0;color:#cfe3f7}
+.contact .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.contact a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--sky);color:#012061;font-weight:700;text-decoration:none}
+.contact a.o{background:transparent;color:#fff;border:1.5px solid #ffffff88}
+@media(max-width:820px){.help{grid-template-columns:1fr}}
+</style>
+
+<style>
+footer{background:var(--navy);color:#cfe3f7;font-size:14px;border-top:4px solid var(--sky)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+footer img{height:22px;width:auto;display:block}
+footer a{color:#fff}
+</style>
+<footer class="band" style="padding-block:28px">
+  <div class="in"><img src="assets/img/logo-certdox-rodape.png" alt="CertDox" width="146" height="22"><span>Central de Ajuda CertDox</span><span><a href="#inicio">Voltar ao topo ↑</a></span></div>
+</footer>
+
+<script src="conteudo-cliente.js"></script>
+<script>
+const A={};const u=k=>A[k]||k;
+</script>
+<script>
+{
+const CL=window.CLIENTE||{};const NOVIDADES=[];
+const GUIAS=CL.guias||[];
+const ARQUIVOS=CL.arquivos||[];
+const VIDEOS=CL.videos||[];
+const COR={CertDox:["#012061","#1f5aa8"],"Portal de Certidões":["#0b4a9e","#2f7fd0"],"Portal de Registros":["#00739e","#1fb3e0"]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PUB={todos:"Todo o time",time:"Operações",cliente:"Telas do cliente"};
+let aud="todos",sis="Todos",q="";
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const CLI="Pode enviar ao cliente";
+const okq=x=>!q||norm(x.t+" "+x.d+" "+x.sis).includes(norm(q));
+const ok=x=>(sis==="Todos"||(sis===CLI?!!x.cli:x.sis===sis))&&okq(x);
+const $=id=>document.getElementById(id);
+const sistemas=["Todos",...new Set([...GUIAS,...VIDEOS,...ARQUIVOS].map(x=>x.sis))];
+
+function render(){
+ const chips=sistemas.map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===sis}">${esc(s)}</button>`).join("");$("sys").innerHTML=chips;$("sys2").innerHTML=chips;
+ const fl=ARQUIVOS.filter(ok);
+ $("alist").innerHTML=fl.length?fl.map(x=>`<article class="file"><div class="top2"><div class="ext" aria-hidden="true">${esc((x.ext||"ARQ").slice(0,4))}</div><div class="tags"><span class="tag">${esc(x.sis)}</span></div></div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="ft"><span>${esc(x.ext||"")}${x.tam?" · "+esc(x.tam):""}${x.data?" · "+esc(x.data):""}</span><a class="dl" href="${esc(x.url)}" download target="_blank" rel="noopener">Baixar</a></div></article>`).join(""):`<div class="empty">${ARQUIVOS.length?"Nenhum arquivo para este filtro.":"Nenhum arquivo ainda. Veja COMO-ADICIONAR-CONTEUDO.md para incluir o primeiro."}</div>`;
+ const g=GUIAS.filter(ok);
+ $("glist").innerHTML=g.length?g.map(x=>`<article class="guide"><div class="ic"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="3" y="2" width="16" height="18" rx="3" fill="none" stroke="${COR[x.sis]?.[0]||"#012061"}" stroke-width="2"/><path d="M7 8h8M7 12h8M7 16h5" stroke="${COR[x.sis]?.[0]||"#012061"}" stroke-width="2" stroke-linecap="round"/></svg></div><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">${esc(x.sis)}</span></div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="ft"><span>${x.pages?`${esc(x.min)} min · ${esc(x.pages)} páginas`:"Em produção"}</span>${x.pages?`<button type="button" class="open" data-g="${GUIAS.indexOf(x)}">Abrir guia →</button>`:`<span class="soon">Em breve</span>`}</div></article>`).join(""):`<div class="empty">Nada encontrado${q?` para “${esc(q)}”`:""}. Tente outra palavra ou limpe os filtros.</div>`;
+ const v=VIDEOS.map((x,i)=>[x,i]).filter(([x])=>ok(x));
+ $("vlist").innerHTML=v.length?v.map(([x,i])=>{const c=COR[x.sis]||COR.CertDox;return `<button type="button" class="vid" data-v="${i}"><div class="thumb" style="background:linear-gradient(135deg,${c[0]},${c[1]})">${x.poster?`<img src="${u(x.poster)}" alt="" loading="lazy">`:`<svg width="100%" height="100%" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0" aria-hidden="true"><rect x="40" y="34" width="150" height="112" rx="10" fill="#fff" opacity=".18"/><rect x="58" y="54" width="70" height="8" rx="4" fill="#fff" opacity=".5"/><rect x="58" y="72" width="110" height="6" rx="3" fill="#fff" opacity=".3"/><rect x="58" y="86" width="90" height="6" rx="3" fill="#fff" opacity=".3"/><circle cx="260" cy="40" r="50" fill="#fff" opacity=".1"/></svg>`}<span class="pl"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14l11-7z" fill="${c[0]}"/></svg></span><span class="dur">${esc(x.dur)}</span></div><div class="bd"><span style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">${esc(x.sis)}</span></span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div></button>`}).join(""):`<div class="empty">Nenhum vídeo para este filtro.</div>`;
+}
+
+
+["sys","sys2"].forEach(id=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sis=b.dataset.s;render()}));
+$("sform").addEventListener("submit",e=>{e.preventDefault();q=$("q").value.trim();render();([$("guias"),$("videos"),$("arquivos")].find(e=>!e.hidden)||document.body).scrollIntoView()});
+$("q").addEventListener("input",()=>{q=$("q").value.trim();render()});
+const dlg=$("dlg");
+$("vlist").addEventListener("click",e=>{const b=e.target.closest(".vid");if(!b)return;const x=VIDEOS[+b.dataset.v];
+ $("dt").textContent=x.t;$("dd").textContent=x.d+(x.src?" · "+x.dur:"");
+ const p=$("player");p.textContent="";
+ if(x.src){const vd=document.createElement("video");vd.src=u(x.src);vd.controls=true;vd.playsInline=true;if(x.poster)vd.poster=u(x.poster);p.appendChild(vd);vd.play().catch(()=>{})}
+ else{p.innerHTML='<div><strong style="color:#fff;font-size:18px">Vídeo em produção</strong><br>Este vídeo ainda está sendo gravado. Assim que ficar pronto, ele aparece aqui.</div>'}
+ dlg.showModal()});
+$("close").addEventListener("click",()=>{dlg.close()});
+dlg.addEventListener("close",()=>{$("player").textContent=""});
+const gd=$("gdlg");
+$("glist").addEventListener("click",e=>{const b=e.target.closest(".open");if(!b)return;const x=GUIAS[+b.dataset.g];
+ $("gt").textContent=x.t;$("gm").textContent=`${x.sis} · ${x.pages} páginas · atualizado em ${x.data}`;
+ $("pages").innerHTML=Array.from({length:x.pages},(_,i)=>`<img src="${u(x.img+"-"+(i+1)+".webp")}" alt="${esc(x.t)}, página ${i+1} de ${x.pages}" loading="lazy" width="1075" height="1521">`).join("");
+ gd.showModal();$("pages").scrollTop=0});
+$("gclose").addEventListener("click",()=>gd.close());
+[dlg,gd].forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
+
+
+if(!GUIAS.length){$("guias").hidden=true;$("navg").hidden=true}
+if(!VIDEOS.length){$("videos").hidden=true;$("navv").hidden=true}
+if(!ARQUIVOS.length){$("arquivos").hidden=true;$("nava").hidden=true}
+render();
+}
+</script>
+</body>
+</html>

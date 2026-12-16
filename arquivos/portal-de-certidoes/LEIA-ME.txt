@@ -1,0 +1,6 @@
+Arquivos para baixar - portal-de-certidoes
+
+Coloque aqui documentos, planilhas, apresentações e PDFs deste sistema.
+Nome: minúsculas, sem espaços e sem acentos (use hífen). Exemplo: modelo-de-procuracao.pdf
+Depois cadastre o arquivo em ARQUIVOS no index.html
+(se puder ser enviado ao cliente, em conteudo-cliente.js). Veja COMO-ADICIONAR-CONTEUDO.md.
