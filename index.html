@@ -224,7 +224,7 @@ dialog::backdrop{background:#012061d9}
 
 <style>
 .cli{background:var(--bg)}
-.cli .box{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;border:1.5px solid var(--sky);border-radius:22px;padding:clamp(20px,3vw,34px);background:var(--soft)}
+.cli .box{border:1.5px solid var(--sky);border-radius:22px;padding:clamp(20px,3vw,34px);background:var(--soft)}
 .cli ul{margin:12px 0 0;padding-left:20px;color:var(--mute)}
 .cli .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .cli .act a,.cli .act button{min-height:44px;padding:0 20px;border-radius:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
@@ -245,11 +245,6 @@ dialog::backdrop{background:#012061d9}
         <div class="act"><a href="cliente.html" target="_blank" rel="noopener">Abrir página do cliente</a><button type="button" id="ccopy">Copiar link para enviar</button></div>
         <p id="cmsg" role="status" style="margin:10px 0 0;font-size:14px;color:var(--mute)"></p>
       </div>
-      <ul class="rule">
-        <li><b>Antes de publicar para clientes</b>Sem telas com dados de outros clientes, valores, regras de negócio ou informações de operação.</li>
-        <li><b>Como incluir um conteúdo</b>Acrescente o item em <code>conteudo-cliente.js</code>. Ele aparece na página do cliente e aqui, com a etiqueta “Pode enviar ao cliente”.</li>
-        <li><b>Como tirar</b>Apague o item de <code>conteudo-cliente.js</code>.</li>
-      </ul>
     </div>
   </div>
 </section>
