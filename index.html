@@ -298,7 +298,7 @@ const A={};const u=k=>A[k]||k;
 </script>
 <script>
 {
-const NOVIDADES=window.NOVIDADES||[];const FORMS=window.FORMULARIOS||{};
+const NOVIDADES=(window.NOVIDADES||[]).map(x=>({...x,sistemas:x.sistemas&&x.sistemas.length?x.sistemas:[x.sis]}));const FORMS=window.FORMULARIOS||{};
 const CL=window.CLIENTE||{guias:[],videos:[]};
 const mk=a=>(a||[]).map(x=>({...x,cli:true}));
 const GUIAS=[...mk(CL.guias),
@@ -318,15 +318,15 @@ const PUB={todos:"Todo o time",time:"Operações",cliente:"Telas do cliente"};
 let aud="todos",sis="Todos",q="";
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const CLI="Pode enviar ao cliente";
-const lk=x=>{const f=(x.cards||[]).filter(c=>FORMS[c.key]).map(c=>`<a href="${esc(FORMS[c.key])}" target="_blank" rel="noopener">Formulário de homologação ${esc(c.key)} →</a>`);if(x.url)f.push(`<a href="${esc(x.url)}">Saiba mais →</a>`);return f.join("<br>")};
+const lk=x=>{const f=(x.cards||[]).filter(c=>FORMS[c.key]).map(c=>`<a href="${esc(FORMS[c.key])}" target="_blank" rel="noopener">Homologação ${esc(c.key)} →</a>`);if(x.url)f.push(`<a href="${esc(x.url)}">Saiba mais →</a>`);return f.join("<br>")};
 const okq=x=>!q||norm(x.t+" "+x.d+" "+x.sis).includes(norm(q));
-const ok=x=>(sis==="Todos"||(sis===CLI?!!x.cli:x.sis===sis))&&okq(x);
+const ok=x=>(sis==="Todos"||(sis===CLI?!!x.cli:(x.sistemas?x.sistemas.includes(sis):x.sis===sis)))&&okq(x);
 const $=id=>document.getElementById(id);
-const sistemas=["Todos",...new Set([...GUIAS,...VIDEOS,...ARQUIVOS,...NOVIDADES].map(x=>x.sis)),...(GUIAS.concat(VIDEOS,ARQUIVOS).some(x=>x.cli)?[CLI]:[])];
+const sistemas=["Todos",...new Set([...GUIAS,...VIDEOS,...ARQUIVOS].map(x=>x.sis).concat(...NOVIDADES.map(x=>x.sistemas))),...(GUIAS.concat(VIDEOS,ARQUIVOS).some(x=>x.cli)?[CLI]:[])];
 
 function render(){
  const n=NOVIDADES.filter(x=>sis===CLI?okq(x):ok(x));
- $("rail").innerHTML=n.length?n.map(x=>`<article class="news"><div class="meta"><span class="tag c">${esc(x.ver)}</span><span class="tag">${esc(x.sis)}</span><span>${esc(x.data)}</span></div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>${lk(x)}</article>`).join(""):`<div class="empty" style="flex:1">Nenhuma novidade para este filtro.</div>`;
+ $("rail").innerHTML=n.length?n.map(x=>`<article class="news"><div class="meta"><span class="tag c">${esc(x.ver)}</span>${x.sistemas.map(s=>`<span class="tag">${esc(s)}</span>`).join("")}<span>${esc(x.data)}</span></div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>${lk(x)}</article>`).join(""):`<div class="empty" style="flex:1">Nenhuma novidade para este filtro.</div>`;
  const chips=sistemas.map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===sis}">${esc(s)}</button>`).join("");$("sys").innerHTML=chips;$("sys2").innerHTML=chips;
  const fl=ARQUIVOS.filter(ok);
  $("alist").innerHTML=fl.length?fl.map(x=>`<article class="file"><div class="top2"><div class="ext" aria-hidden="true">${esc((x.ext||"ARQ").slice(0,4))}</div><div class="tags"><span class="tag">${esc(x.sis)}</span>${x.cli?`<span class="tag ok">✓ Pode enviar ao cliente</span>`:`<span class="tag int2">Só uso interno</span>`}</div></div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="ft"><span>${esc(x.ext||"")}${x.tam?" · "+esc(x.tam):""}${x.data?" · "+esc(x.data):""}</span><a class="dl" href="${esc(x.url)}" download target="_blank" rel="noopener">Baixar</a></div></article>`).join(""):`<div class="empty">${ARQUIVOS.length?"Nenhum arquivo para este filtro.":"Nenhum arquivo ainda. Veja COMO-ADICIONAR-CONTEUDO.md para incluir o primeiro."}</div>`;

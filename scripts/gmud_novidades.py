@@ -30,6 +30,8 @@ def limpa(s):
 def titulo_card(t):
     """Tira o prefixo entre colchetes e deixa so o que o card faz."""
     t = re.sub(r"^\s*(\[[^\]]*\]\s*[-–—:]?\s*)+", "", t).strip()
+    t = re.sub(r"^(épico|epico)\s*[-–—:]\s*", "", t, flags=re.I)
+    t = re.sub(r"^(Portal de [^-–—]+?|CertDox|SignDox)\s*[-–—]\s+(?=\S)", "", t)
     return t[:1].upper() + t[1:] if t else t
 
 
@@ -38,6 +40,12 @@ ROTULOS = [
     ("tempo", r"tempo estimado"), ("descricao", r"descricao"), ("impacto", r"impacto no usuario"),
     ("acao", r"acao necessaria"), ("contato", r"contato"),
 ]
+
+
+def separa_sistemas(sis):
+    """'Portal de Registros e Portal de Certidões' -> ['Portal de Registros', 'Portal de Certidões']"""
+    partes = [p.strip() for p in re.split(r"\s+e\s+|\s*,\s*|\s*/\s*|\s*\+\s*", sis) if p.strip()]
+    return partes or ([sis] if sis else [])
 
 
 def parse(texto):
@@ -72,6 +80,7 @@ def parse(texto):
         return None
     return {
         "sis": (campos.get("sistema") or "").strip(),
+        "sistemas": separa_sistemas((campos.get("sistema") or "").strip()),
         "ver": (campos.get("tipo") or "Atualização").strip(),
         "data": d.group(1),
         "cards": cards,
@@ -83,9 +92,12 @@ def parse(texto):
 def redige(av):
     """Titulo e resumo sem IA (usa o texto do aviso)."""
     cards = av["cards"]
-    t = cards[0]["t"] if len(cards) == 1 else f"{len(cards)} melhorias liberadas"
+    t = " + ".join(c["t"] for c in cards)
+    juntou = len(cards) > 1 and len(t) <= 90
+    if len(cards) > 1 and not juntou:
+        t = f"{len(cards)} itens liberados"
     partes = []
-    if len(cards) > 1:
+    if len(cards) > 1 and not juntou:
         partes.append(" · ".join(c["t"] for c in cards) + ".")
     imp, acao = av["impacto"], av["acao"]
     if imp:
@@ -140,7 +152,7 @@ def adiciona(av, msg_id, novidades, formularios):
     if any(n.get("id") == msg_id for n in novidades if msg_id):
         return False
     t, d = redige_ia(av) or redige(av)
-    novidades.insert(0, {"id": msg_id, "sis": av["sis"], "ver": av["ver"], "data": av["data"], "pub": "time",
+    novidades.insert(0, {"id": msg_id, "sis": av["sis"], "sistemas": av["sistemas"], "ver": av["ver"], "data": av["data"], "pub": "time",
                          "t": t, "d": d, "cards": av["cards"]})
     for c in av["cards"]:
         formularios.setdefault(c["key"], "")
@@ -166,7 +178,7 @@ def main():
         av = parse(Path(a.arquivo).read_text(encoding="utf-8"))
         if not av:
             sys.exit("Texto nao reconhecido como aviso de atualizacao.")
-        novas += adiciona(av, "teste-local", novidades, formularios)
+        novas += adiciona(av, "teste-" + Path(a.arquivo).stem, novidades, formularios)
     else:
         token, canal = os.environ.get("DISCORD_BOT_TOKEN"), os.environ.get("DISCORD_CHANNEL_ID")
         if not (token and canal):
