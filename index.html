@@ -138,7 +138,6 @@ a{color:var(--blue)}button,input,select{font:inherit}
       <div class="arrows"><button type="button" id="prev" aria-label="Anterior">←</button><button type="button" id="next" aria-label="Próxima">→</button></div>
     </div>
     <div class="rail" id="rail" tabindex="0" aria-label="Novidades"></div>
-    <p class="sample">Algumas novidades são exemplos — substitua pelos itens reais em <code>NOVIDADES</code>, no fim do arquivo.</p>
   </div>
 </section>
 
@@ -292,15 +291,14 @@ footer a{color:#fff}
 </footer>
 
 <script src="conteudo-cliente.js"></script>
+<script src="novidades.js"></script>
+<script src="formularios.js"></script>
 <script>
 const A={};const u=k=>A[k]||k;
 </script>
 <script>
 {
-const NOVIDADES=[
- {sis:"Portal de Registros",ver:"Funcionalidade",data:"Dez/2026",pub:"todos",t:"Documentos Complementares",d:"Solicite, acompanhe e baixe as certidões complementares de um pedido de registro sem sair do portal.",url:"#videos"},
- {sis:"Portal de Registros",ver:"Melhoria",data:"Nov/2026",pub:"time",t:"Nova coluna Monitoramento",d:"Acompanhe o andamento operacional de cada pedido sem sair da tela principal.",url:"#guias"}
-];
+const NOVIDADES=window.NOVIDADES||[];const FORMS=window.FORMULARIOS||{};
 const CL=window.CLIENTE||{guias:[],videos:[]};
 const mk=a=>(a||[]).map(x=>({...x,cli:true}));
 const GUIAS=[...mk(CL.guias),
@@ -320,6 +318,7 @@ const PUB={todos:"Todo o time",time:"Operações",cliente:"Telas do cliente"};
 let aud="todos",sis="Todos",q="";
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const CLI="Pode enviar ao cliente";
+const lk=x=>{const f=(x.cards||[]).filter(c=>FORMS[c.key]).map(c=>`<a href="${esc(FORMS[c.key])}" target="_blank" rel="noopener">Formulário de homologação ${esc(c.key)} →</a>`);if(x.url)f.push(`<a href="${esc(x.url)}">Saiba mais →</a>`);return f.join("<br>")};
 const okq=x=>!q||norm(x.t+" "+x.d+" "+x.sis).includes(norm(q));
 const ok=x=>(sis==="Todos"||(sis===CLI?!!x.cli:x.sis===sis))&&okq(x);
 const $=id=>document.getElementById(id);
@@ -327,7 +326,7 @@ const sistemas=["Todos",...new Set([...GUIAS,...VIDEOS,...ARQUIVOS,...NOVIDADES]
 
 function render(){
  const n=NOVIDADES.filter(x=>sis===CLI?okq(x):ok(x));
- $("rail").innerHTML=n.length?n.map(x=>`<article class="news"><div class="meta"><span class="tag c">${esc(x.ver)}</span><span class="tag">${esc(x.sis)}</span><span>${esc(x.data)}</span></div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><a href="${esc(x.url)}">Saiba mais →</a></article>`).join(""):`<div class="empty" style="flex:1">Nenhuma novidade para este filtro.</div>`;
+ $("rail").innerHTML=n.length?n.map(x=>`<article class="news"><div class="meta"><span class="tag c">${esc(x.ver)}</span><span class="tag">${esc(x.sis)}</span><span>${esc(x.data)}</span></div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>${lk(x)}</article>`).join(""):`<div class="empty" style="flex:1">Nenhuma novidade para este filtro.</div>`;
  const chips=sistemas.map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===sis}">${esc(s)}</button>`).join("");$("sys").innerHTML=chips;$("sys2").innerHTML=chips;
  const fl=ARQUIVOS.filter(ok);
  $("alist").innerHTML=fl.length?fl.map(x=>`<article class="file"><div class="top2"><div class="ext" aria-hidden="true">${esc((x.ext||"ARQ").slice(0,4))}</div><div class="tags"><span class="tag">${esc(x.sis)}</span>${x.cli?`<span class="tag ok">✓ Pode enviar ao cliente</span>`:`<span class="tag int2">Só uso interno</span>`}</div></div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="ft"><span>${esc(x.ext||"")}${x.tam?" · "+esc(x.tam):""}${x.data?" · "+esc(x.data):""}</span><a class="dl" href="${esc(x.url)}" download target="_blank" rel="noopener">Baixar</a></div></article>`).join(""):`<div class="empty">${ARQUIVOS.length?"Nenhum arquivo para este filtro.":"Nenhum arquivo ainda. Veja COMO-ADICIONAR-CONTEUDO.md para incluir o primeiro."}</div>`;

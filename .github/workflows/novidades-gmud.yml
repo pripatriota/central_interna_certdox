@@ -1,0 +1,47 @@
+name: Novidades do canal gmud
+
+# Le os avisos do canal gmud (Discord) e abre uma proposta (pull request) com a novidade pronta.
+# So roda depois que a variavel do repositorio GMUD_ATIVO for "true" (Settings > Secrets and variables > Actions > Variables).
+on:
+  schedule:
+    - cron: "*/30 12-23 * * 1-5"   # a cada 30 min, de seg a sex, das 9h as 20h (horario de Brasilia)
+  workflow_dispatch: {}              # botao "Run workflow" para rodar na hora
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  novidades:
+    if: ${{ vars.GMUD_ATIVO == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ler avisos novos do Discord
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ vars.DISCORD_CHANNEL_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # opcional: melhora o titulo e o resumo
+        run: python scripts/gmud_novidades.py
+      - name: Abrir proposta para revisao
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- novidades.js formularios.js; then
+            echo "Sem novidades novas."
+            git checkout -- data 2>/dev/null || true
+            exit 0
+          fi
+          ramo="novidades/gmud-$(date +%Y%m%d-%H%M)"
+          git config user.name "Central Interna (automatico)"
+          git config user.email "central-interna@users.noreply.github.com"
+          git checkout -b "$ramo"
+          git add novidades.js formularios.js data
+          git commit -m "Novidade proposta a partir do canal gmud"
+          git push origin "$ramo"
+          gh pr create --base main --head "$ramo" \
+            --title "Novidade proposta (canal gmud)" \
+            --body "Resumo gerado a partir de um aviso do canal gmud. Antes de aprovar: (1) confira o texto em novidades.js; (2) cole o link do formulario de homologacao em formularios.js (campo do card); (3) aprove o Merge. A Central atualiza em seguida."
