@@ -5,7 +5,8 @@ e avisa o time por e-mail e/ou Discord. Não há etapa de conferência: o que fo
 
 ## Como funciona
 
-1. **Todo dia às 17h** (horário de Brasília) uma rotina do GitHub (`.github/workflows/novidades-gmud.yml`) lê os avisos novos do canal.
+1. **Todo dia às 17h** (horário de Brasília) uma rotina do GitHub (`.github/workflows/novidades-gmud.yml`) lê os avisos do canal.
+   A novidade é publicada **no dia seguinte ao comunicado**: às 17h só entram avisos postados até o dia anterior; os de hoje esperam a rotina de amanhã.
 2. Só avisos no modelo **[ATUALIZAÇÃO DE SISTEMA]** são aproveitados. Dele saem: sistema(s), tipo de atualização, data, cards (SW-xxxx / PDR-xxxx) e impacto/ação.
 3. A novidade é gravada em `novidades.js` e publicada direto na Central.
 4. Em seguida é enviado o aviso da atualização (e-mail e/ou comunicado no Discord), listando o que entrou.
@@ -34,7 +35,7 @@ Ação Necessária: ...
 ```
 
 Se faltar a data ou nenhuma linha de card (SW-1234 - ...), o aviso é ignorado.
-Atenção: o aviso do gmud sai antes do deploy e a rotina roda às 17h; avisos de deploys marcados para depois das 17h entram na novidade do mesmo dia, antes de a liberação acontecer.
+Exemplo: um aviso postado na segunda-feira, 14/12, vira novidade na terça-feira, 15/12, às 17h.
 
 ## Passo a passo para a TI (uma vez)
 

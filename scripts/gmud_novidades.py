@@ -9,6 +9,8 @@ Gera/atualiza: novidades.js (lista de novidades) e formularios.js (links dos for
 Se ANTHROPIC_API_KEY existir, o titulo e o resumo sao escritos com IA; senao, usa o texto do proprio aviso.
 """
 import argparse, json, os, re, sys, unicodedata, urllib.request
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -16,6 +18,7 @@ NOV = RAIZ / "novidades.js"
 FORM = RAIZ / "formularios.js"
 ESTADO = RAIZ / "data" / "discord-ultimo-id.txt"
 NOVAS = []
+FUSO = ZoneInfo("America/Sao_Paulo")
 CARD = re.compile(r"^\s*([A-Z]{2,5}-\d+)\s*[-–—:]\s*(.+?)\s*$")
 
 
@@ -187,13 +190,20 @@ def main():
             sys.exit("Defina DISCORD_BOT_TOKEN e DISCORD_CHANNEL_ID.")
         ultimo = ESTADO.read_text().strip() if ESTADO.exists() else ""
         msgs = discord(token, canal, ultimo)
+        hoje = datetime.now(FUSO).date()
+        lidas = []
         for m in msgs:
+            # so publica no dia seguinte ao comunicado: mensagens de hoje ficam para a proxima rotina
+            dia = datetime.fromisoformat(m["timestamp"].replace("Z", "+00:00")).astimezone(FUSO).date()
+            if dia >= hoje:
+                break
+            lidas.append(m)
             av = parse(m.get("content", ""))
             if av:
                 novas += adiciona(av, m["id"], novidades, formularios)
-        if msgs:
+        if lidas:
             ESTADO.parent.mkdir(exist_ok=True)
-            ESTADO.write_text(msgs[-1]["id"] + "\n")
+            ESTADO.write_text(lidas[-1]["id"] + "\n")
     grava_js(NOV, "window.NOVIDADES", novidades, "// Novidades da Central. Gerado por scripts/gmud_novidades.py; pode ser editado a mao.\n")
     grava_js(FORM, "window.FORMULARIOS", formularios, "// Link do formulario de homologacao de cada card (preencha ao revisar a novidade).\n")
     resumo = os.environ.get("NOVIDADES_RESUMO")
