@@ -15,6 +15,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 NOV = RAIZ / "novidades.js"
 FORM = RAIZ / "formularios.js"
 ESTADO = RAIZ / "data" / "discord-ultimo-id.txt"
+NOVAS = []
 CARD = re.compile(r"^\s*([A-Z]{2,5}-\d+)\s*[-–—:]\s*(.+?)\s*$")
 
 
@@ -156,6 +157,7 @@ def adiciona(av, msg_id, novidades, formularios):
                          "t": t, "d": d, "cards": av["cards"]})
     for c in av["cards"]:
         formularios.setdefault(c["key"], "")
+    NOVAS.append({"sis": av["sis"], "ver": av["ver"], "data": av["data"], "t": t, "d": d, "cards": av["cards"]})
     return True
 
 
@@ -194,6 +196,9 @@ def main():
             ESTADO.write_text(msgs[-1]["id"] + "\n")
     grava_js(NOV, "window.NOVIDADES", novidades, "// Novidades da Central. Gerado por scripts/gmud_novidades.py; pode ser editado a mao.\n")
     grava_js(FORM, "window.FORMULARIOS", formularios, "// Link do formulario de homologacao de cada card (preencha ao revisar a novidade).\n")
+    resumo = os.environ.get("NOVIDADES_RESUMO")
+    if resumo and NOVAS:
+        Path(resumo).write_text(json.dumps(NOVAS, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{novas} novidade(s) nova(s).")
 
 

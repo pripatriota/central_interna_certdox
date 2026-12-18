@@ -93,5 +93,5 @@ A separação entre as páginas organiza o que é divulgado, mas não protege o 
 ## Novidades
 
 As novidades ficam em `novidades.js` e os links dos formulários de homologação em `formularios.js`.
-Elas podem ser propostas automaticamente a partir do canal gmud: veja `docs/NOVIDADES-AUTOMATICAS.md`.
+Elas são atualizadas automaticamente, todo dia às 17h, a partir do canal gmud: veja `docs/NOVIDADES-AUTOMATICAS.md`.
 Para adicionar uma à mão, inclua um item no início da lista em `novidades.js` (campos: sis, ver, data, pub, t, d, url ou cards).

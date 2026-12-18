@@ -1,21 +1,29 @@
 # Novidades automáticas (canal gmud)
 
-Quando o time de TI avisa um deploy no canal **gmud** do Discord, o sistema cria um rascunho de novidade na Central.
-Ninguém publica sozinho: Produtos revisa e aprova.
+Quando o time de TI avisa um deploy no canal **gmud** do Discord, a Central Interna atualiza sozinha a área **Novidades**
+e avisa o time por e-mail e/ou Discord. Não há etapa de conferência: o que foi lido do aviso é publicado.
 
 ## Como funciona
 
-1. A cada 30 minutos (seg a sex, 9h às 20h) uma rotina do GitHub (`.github/workflows/novidades-gmud.yml`) lê os avisos novos do canal.
-2. Só avisos no modelo **[ATUALIZAÇÃO DE SISTEMA]** são aproveitados. Dele saem: sistema, tipo de atualização, data, cards (SW-xxxx) e impacto/ação.
-3. A rotina escreve a novidade em `novidades.js` e cria o campo do card em `formularios.js`, e abre uma proposta (pull request).
-4. Quem revisa: confere o texto, cola o link do formulário de homologação do card em `formularios.js` e aprova (Merge). A novidade aparece na Central.
+1. **Todo dia às 17h** (horário de Brasília) uma rotina do GitHub (`.github/workflows/novidades-gmud.yml`) lê os avisos novos do canal.
+2. Só avisos no modelo **[ATUALIZAÇÃO DE SISTEMA]** são aproveitados. Dele saem: sistema(s), tipo de atualização, data, cards (SW-xxxx / PDR-xxxx) e impacto/ação.
+3. A novidade é gravada em `novidades.js` e publicada direto na Central.
+4. Em seguida é enviado o aviso da atualização (e-mail e/ou comunicado no Discord), listando o que entrou.
+5. Se não houve aviso novo no dia, nada é publicado e nenhum aviso é enviado.
+
+Para rodar na hora: *Actions > Novidades do canal gmud > Run workflow*.
+
+## Link do formulário de homologação
+
+Como não há mais revisão, a novidade é publicada **sem** o link do formulário. Para incluir depois, cole o link do Drive no card correspondente em `formularios.js`
+(ex.: `"SW-1071": "https://drive.google.com/file/d/..."`). O link aparece na novidade assim que o arquivo é salvo.
 
 ## O que o aviso precisa ter (padrão atual do canal)
 
 ```
 [ATUALIZAÇÃO DE SISTEMA] - <sistema>
 Data e Hora: 14/12/2026 as 18h
-Sistema Impactado: <sistema>
+Sistema Impactado: <sistema> (pode ter mais de um: "Portal de Registros e Portal de Certidões")
 Tipo de Atualização: Melhoria
 Tempo Estimado: 1 hora
 Descrição:
@@ -26,18 +34,29 @@ Ação Necessária: ...
 ```
 
 Se faltar a data ou nenhuma linha de card (SW-1234 - ...), o aviso é ignorado.
-O aviso é publicado antes do deploy: aprove a proposta só depois que a liberação acontecer.
+Atenção: o aviso do gmud sai antes do deploy e a rotina roda às 17h; avisos de deploys marcados para depois das 17h entram na novidade do mesmo dia, antes de a liberação acontecer.
 
 ## Passo a passo para a TI (uma vez)
 
 1. **Bot do Discord:** em https://discord.com/developers/applications criar uma aplicação "Central Interna", aba *Bot*, e ativar **Message Content Intent**. Copiar o *token* do bot.
 2. **Permissão:** convidar o bot ao servidor e dar a ele, **somente no canal gmud**, as permissões *Ver canal* e *Ler histórico de mensagens*. Nenhuma permissão de escrita.
 3. **ID do canal:** no Discord, ativar o modo desenvolvedor, clicar com o botão direito no canal gmud e *Copiar ID do canal*.
-4. **No GitHub** (repositório > Settings):
-   - *Secrets and variables > Actions > Secrets*: criar `DISCORD_BOT_TOKEN` com o token. Opcional: `ANTHROPIC_API_KEY` (título e resumo escritos com IA; sem ela, o resumo usa o texto do aviso).
-   - *Variables*: criar `DISCORD_CHANNEL_ID` com o ID do canal e `GMUD_ATIVO` = `true`.
-   - *Actions > General > Workflow permissions*: marcar *Read and write* e *Allow GitHub Actions to create and approve pull requests*.
-5. Para testar na hora: *Actions > Novidades do canal gmud > Run workflow*.
+4. **No GitHub** (repositório > Settings > Secrets and variables > Actions):
+   - *Secrets*: `DISCORD_BOT_TOKEN` (token do bot). Opcional: `ANTHROPIC_API_KEY` (título e resumo escritos com IA; sem ela, o resumo usa o texto do aviso).
+   - *Variables*: `DISCORD_CHANNEL_ID` (ID do canal), `GMUD_ATIVO` = `true` e, opcional, `CENTRAL_URL` (endereço da Central, citado no aviso).
+   - *Settings > Actions > General > Workflow permissions*: marcar *Read and write permissions*.
+   - Se a branch `main` tiver proteção, permitir que o GitHub Actions faça push nela.
+
+## Aviso da atualização (escolher um ou os dois)
+
+**E-mail**
+- *Secrets*: `SMTP_HOST`, `SMTP_PORT` (587), `SMTP_USER`, `SMTP_PASSWORD` (dados do servidor de e-mail da CertDox; no Google Workspace, use uma senha de app).
+- *Variables*: `EMAIL_ORIGEM` (remetente) e `EMAIL_DESTINO` (destinatários, separados por vírgula; pode ser uma lista do time).
+
+**Comunicado no Discord**
+- Criar um *Webhook* no canal onde o comunicado deve sair (Editar canal > Integrações > Webhooks) e guardar a URL no *Secret* `DISCORD_WEBHOOK_URL`.
+
+Sem nenhum dos dois, a Central é atualizada normalmente e o texto do aviso fica apenas no registro da execução.
 
 Observação: a primeira execução lê só as 20 últimas mensagens do canal. Depois guarda o último aviso lido em `data/discord-ultimo-id.txt`.
 

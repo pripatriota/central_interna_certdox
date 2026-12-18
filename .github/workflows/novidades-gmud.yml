@@ -1,20 +1,26 @@
 name: Novidades do canal gmud
 
-# Le os avisos do canal gmud (Discord) e abre uma proposta (pull request) com a novidade pronta.
+# Todo dia as 17h (horario de Brasilia): le os avisos novos do canal gmud (Discord),
+# atualiza a area Novidades da Central e avisa por e-mail e/ou Discord. Sem etapa de conferencia.
 # So roda depois que a variavel do repositorio GMUD_ATIVO for "true" (Settings > Secrets and variables > Actions > Variables).
 on:
   schedule:
-    - cron: "*/30 12-23 * * 1-5"   # a cada 30 min, de seg a sex, das 9h as 20h (horario de Brasilia)
-  workflow_dispatch: {}              # botao "Run workflow" para rodar na hora
+    - cron: "0 20 * * *"   # 20h UTC = 17h em Brasilia
+  workflow_dispatch: {}      # botao "Run workflow" para rodar na hora
 
 permissions:
   contents: write
-  pull-requests: write
+
+concurrency:
+  group: novidades-gmud
+  cancel-in-progress: false
 
 jobs:
   novidades:
     if: ${{ vars.GMUD_ATIVO == 'true' }}
     runs-on: ubuntu-latest
+    env:
+      NOVIDADES_RESUMO: ${{ runner.temp }}/novidades-resumo.json
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,22 +32,30 @@ jobs:
           DISCORD_CHANNEL_ID: ${{ vars.DISCORD_CHANNEL_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # opcional: melhora o titulo e o resumo
         run: python scripts/gmud_novidades.py
-      - name: Abrir proposta para revisao
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Publicar na Central
+        id: publicar
         run: |
-          if git diff --quiet -- novidades.js formularios.js; then
+          if git diff --quiet -- novidades.js formularios.js data; then
             echo "Sem novidades novas."
-            git checkout -- data 2>/dev/null || true
+            echo "mudou=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          ramo="novidades/gmud-$(date +%Y%m%d-%H%M)"
           git config user.name "Central Interna (automatico)"
           git config user.email "central-interna@users.noreply.github.com"
-          git checkout -b "$ramo"
           git add novidades.js formularios.js data
-          git commit -m "Novidade proposta a partir do canal gmud"
-          git push origin "$ramo"
-          gh pr create --base main --head "$ramo" \
-            --title "Novidade proposta (canal gmud)" \
-            --body "Resumo gerado a partir de um aviso do canal gmud. Antes de aprovar: (1) confira o texto em novidades.js; (2) cole o link do formulario de homologacao em formularios.js (campo do card); (3) aprove o Merge. A Central atualiza em seguida."
+          git commit -m "Novidades atualizadas automaticamente (canal gmud)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "mudou=true" >> "$GITHUB_OUTPUT"
+      - name: Avisar a atualizacao
+        if: steps.publicar.outputs.mudou == 'true'
+        env:
+          CENTRAL_URL: ${{ vars.CENTRAL_URL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_ORIGEM: ${{ vars.EMAIL_ORIGEM }}
+          EMAIL_DESTINO: ${{ vars.EMAIL_DESTINO }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python scripts/avisar.py
